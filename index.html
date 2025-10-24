@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="shortcut icon" href="./image/project-manager.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏪 نظام إدارة المنتجات | إدارة ذكية وسهلة لمنتجاتك</title>
+
+  <!-- Basic SEO -->
+  <meta name="description" content="نظام إدارة المنتجات يساعدك في تنظيم وتتبع منتجاتك بسهولة. لوحة تحكم احترافية، تقارير مفصلة، وإدارة مخزون متقدمة.">
+  <meta name="keywords" content="إدارة المنتجات, نظام إدارة, لوحة تحكم, مخزون, تقارير, متجر إلكتروني, إدارة المخزون, إدارة الفئات, منتجات">
+  <meta name="author" content="Youssef EL">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="Arabic">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://www.yourdomain.com/">
+
+  <!-- Open Graph (Facebook & LinkedIn) -->
+  <meta property="og:title" content="🏪 نظام إدارة المنتجات | إدارة ذكية وسهلة لمنتجاتك">
+  <meta property="og:description" content="نظام متكامل لإدارة منتجاتك بكفاءة — من الإضافة إلى التقارير.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.yourdomain.com/">
+  <meta property="og:image" content="https://www.yourdomain.com/project-manager.png">
+  <meta property="og:locale" content="ar_AR">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="🏪 نظام إدارة المنتجات | إدارة ذكية وسهلة لمنتجاتك">
+  <meta name="twitter:description" content="نظام متكامل لإدارة المنتجات مع واجهة بسيطة ولوحة تحكم متقدمة.">
+  <meta name="twitter:image" content="https://www.yourdomain.com/project-manager.png">
+
+  <!-- Google Site Verification -->
+  <meta name="google-site-verification" content="PASTE_YOUR_VERIFICATION_CODE_HERE">
+
+  <!-- Favicon & Styles -->
+  <link rel="shortcut icon" href="project-manager.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Schema.org JSON-LD (Structured Data for Google) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "نظام إدارة المنتجات",
+    "operatingSystem": "Web",
+    "applicationCategory": "BusinessApplication",
+    "description": "نظام احترافي لإدارة المنتجات، يشمل لوحة تحكم وتقارير وإحصائيات متقدمة.",
+    "author": {
+      "@type": "Person",
+      "name": "Youssef EL"
+    },
+    "image": "https://www.yourdomain.com/project-manager.png",
+    "url": "https://www.yourdomain.com/"
+  }
+  </script>
+</head>
+
+    <title>نظام إدارة المنتجات</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏪 نظام إدارة المنتجات</h1>
+            <p>إدارة شاملة ومتطورة لمنتجاتك</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-number" id="totalProducts">0</div>
+                <div class="stat-label">إجمالي المنتجات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalValue">0</div>
+                <div class="stat-label">قيمة المخزون</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="lowStockCount">0</div>
+                <div class="stat-label">منتجات منخفضة المخزون</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="categoriesCount">0</div>
+                <div class="stat-label">عدد الفئات</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <button class="nav-btn active" onclick="showPage('dashboard')">📊 لوحة التحكم</button>
+                <button class="nav-btn" onclick="showPage('products')">📦 عرض المنتجات</button>
+                <button class="nav-btn" onclick="showPage('add-product')">➕ إضافة منتج</button>
+                <button class="nav-btn" onclick="showPage('search')">🔍 البحث</button>
+                <button class="nav-btn" onclick="showPage('low-stock')">⚠️ منخفض المخزون</button>
+                <button class="nav-btn" onclick="showPage('reports')">📋 التقارير</button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <h2>📊 لوحة التحكم</h2>
+                    <div id="alerts"></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="stockProgress"></div>
+                    </div>
+                    <p>مرحباً بك في نظام إدارة المنتجات المتطور. استخدم القائمة الجانبية للتنقل بين الأقسام المختلفة.</p>
+                    
+                    <div style="margin-top: 30px;">
+                        <h3>الإجراءات السريعة:</h3>
+                        <div style="display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
+                            <button class="btn btn-primary" onclick="showPage('add-product')">إضافة منتج جديد</button>
+                            <button class="btn btn-success" onclick="showPage('products')">عرض جميع المنتجات</button>
+                            <button class="btn btn-warning" onclick="showPage('low-stock')">التحقق من المخزون</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Page -->
+                <div id="products" class="page">
+                    <h2>📦 جميع المنتجات</h2>
+                    <div class="export-buttons">
+                        <button class="btn btn-success" onclick="exportToCSV()">📄 تصدير CSV</button>
+                        <button class="btn btn-primary" onclick="exportToPDF()">📋 تصدير PDF</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>الإجراءات</th>
+                                    <th>تاريخ الإضافة</th>
+                                    <th>الوصف</th>
+                                    <th>الكمية</th>
+                                    <th>السعر</th>
+                                    <th>الفئة</th>
+                                    <th>اسم المنتج</th>
+                                    <th>المعرف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Product Page -->
+                <div id="add-product" class="page">
+                    <h2>➕ إضافة منتج جديد</h2>
+                    <form id="addProductForm">
+                        <div class="form-group">
+                            <label>اسم المنتج:</label>
+                            <input type="text" class="form-control" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الفئة:</label>
+                            <input type="text" class="form-control" id="productCategory" required>
+                        </div>
+                        <div class="form-group">
+                            <label>السعر:</label>
+                            <input type="number" class="form-control" id="productPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الكمية:</label>
+                            <input type="number" class="form-control" id="productQuantity" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الوصف:</label>
+                            <textarea class="form-control" id="productDescription" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">إضافة المنتج</button>
+                    </form>
+                </div>
+
+                <!-- Search Page -->
+                <div id="search" class="page">
+                    <h2>🔍 البحث عن المنتجات</h2>
+                    <div class="search-box">
+                        <input type="text" class="form-control" id="searchInput" placeholder="ابحث عن منتج...">
+                        <select class="form-control" id="searchType" style="max-width: 200px;">
+                            <option value="name">البحث بالاسم</option>
+                            <option value="category">البحث بالفئة</option>
+                            <option value="id">البحث بالمعرف</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="searchProducts()">بحث</button>
+                    </div>
+                    <div id="searchResults"></div>
+                </div>
+
+                <!-- Low Stock Page -->
+                <div id="low-stock" class="page">
+                    <h2>⚠️ المنتجات منخفضة المخزون</h2>
+                    <div class="form-group">
+                        <label>حد التنبيه:</label>
+                        <input type="number" class="form-control" id="lowStockThreshold" value="10" onchange="updateLowStockThreshold()" style="max-width: 200px;">
+                    </div>
+                    <div id="lowStockResults"></div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports" class="page">
+                    <h2>📋 التقارير والإحصائيات</h2>
+                    <div class="export-buttons">
+                        <button class="btn btn-success" onclick="generateFullReport()">📊 تقرير شامل</button>
+                        <button class="btn btn-primary" onclick="generateCategoryReport()">📈 تقرير الفئات</button>
+                        <button class="btn btn-warning" onclick="generateStockReport()">📦 تقرير المخزون</button>
+                    </div>
+                    <div id="reportResults"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>✏️ تعديل المنتج</h3>
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label>اسم المنتج:</label>
+                    <input type="text" class="form-control" id="editProductName" required>
+                </div>
+                <div class="form-group">
+                    <label>الفئة:</label>
+                    <input type="text" class="form-control" id="editProductCategory" required>
+                </div>
+                <div class="form-group">
+                    <label>السعر:</label>
+                    <input type="number" class="form-control" id="editProductPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>الكمية:</label>
+                    <input type="number" class="form-control" id="editProductQuantity" required>
+                </div>
+                <div class="form-group">
+                    <label>الوصف:</label>
+                    <textarea class="form-control" id="editProductDescription" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-success">حفظ التغييرات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Add Button -->
+    <button class="floating-btn" onclick="showPage('add-product')" title="إضافة منتج جديد">+</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
